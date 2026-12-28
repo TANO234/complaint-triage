@@ -28,19 +28,6 @@
     },
     {
       "parameters": {
-        "jsCode": "const complaint = ($input.first().json.Complaint || \"\").trim();\nconst text = complaint.toLowerCase();\n\nconst rules = [\n  [\"Mortgage\", [\"mortgage\", \"foreclosure\"]],\n  [\"Debt collection\", [\"debt collector\", \"collection agency\"]],\n  [\"Credit card\", [\"credit card\"]],\n  [\"Loan\", [\"loan\"]],\n  [\"Bank account\", [\"bank account\", \"overdraft\"]],\n];\n\nconst match = rules.find(([, words]) => words.some(w => text.includes(w)));\nconst urgent = [\"fraud\", \"scam\", \"stole\", \"evict\"].some(w => text.includes(w));\n\nreturn [{ json: {\n  complaint,\n  category: match ? match[0] : \"Unknown\",\n  urgent,\n  status: match ? \"Awaiting approval\" : \"Needs human review\",\n}}];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        224,
-        0
-      ],
-      "id": "844986b6-87c1-447e-b58d-43a702b1a2d6",
-      "name": "Code in JavaScript"
-    },
-    {
-      "parameters": {
         "dataTableId": {
           "__rl": true,
           "value": "zWZUMTh22MwFFpBa",
@@ -94,6 +81,16 @@
               "type": "string",
               "readOnly": false,
               "removed": false
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
             }
           ],
           "attemptToConvertTypes": false,
@@ -109,6 +106,30 @@
       ],
       "id": "7385b3c7-8da7-4644-bb10-79e3bfed0cdf",
       "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/triage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "complaint",
+              "value": "={{ $json.Complaint }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8da5f1b2-b107-4368-8c19-2b499bc45e45",
+      "name": "HTTP Request"
     }
   ],
   "pinData": {},
@@ -117,14 +138,14 @@
       "main": [
         [
           {
-            "node": "Code in JavaScript",
+            "node": "HTTP Request",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Code in JavaScript": {
+    "HTTP Request": {
       "main": [
         [
           {
@@ -141,7 +162,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "056050da-ca78-4455-accf-afb90d6815c7",
+  "versionId": "4cb5267d-9492-4437-95ad-b13af0ffb0e0",
   "meta": {
     "instanceId": "9f94c6ee3c288afa9a65e1ffaabb1162f8ebed56a9cab20487e002cb6ac3d96a"
   },
