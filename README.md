@@ -6,17 +6,20 @@ A tool that sorts bank complaints by topic, flags urgent ones and sends unclear 
 - An n8n workflow: complaint form, keyword sorting, urgent flag and saved results
 - Unclear complaints are marked for human review
 - A cleaned dataset of about 24,000 complaints in six categories
-- A simple baseline model (TF-IDF with logistic regression)
+- A trained and tested model that averages a simple model and RoBERTa
 
-The n8n workflow still uses keyword rules. The model is not connected to it yet.
+The model is not connected to n8n yet. The workflow still uses keyword rules.
 
 ## Results so far
-The baseline scores a macro F1 of 0.838 on the tuning data (2,370 complaints). This is a development score, not a final test result.
-
-Its most common mistake is mixing up bank account and money transfer complaints.
+- Final test on 2,400 unseen US complaints, run once
+- Simple model (TF-IDF with logistic regression): macro F1 0.845, accuracy 84.5%
+- RoBERTa: macro F1 0.858, accuracy 85.9%
+- Final model (average of both): macro F1 0.866, accuracy 86.7%
+- With a 0.6 confidence limit, chosen before the final test, the AI labels 86% of complaints and is right 91.7% of the time. The other 14% go to a person
+- DistilBERT was also tried and scored about the same as the simple model on the tuning data (0.840 and 0.838), so it was not used
+- Main weakness: bank account and money transfer complaints were mixed up 96 times out of 320 mistakes
 
 ## Still to build
-- A fine-tuned DistilBERT model, compared with the baseline on an unseen test set
 - A connection between the model and the n8n workflow
 - An approval screen and a results dashboard
 
