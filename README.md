@@ -1,6 +1,6 @@
-# AI Complaint Triage (in progress)
+# AI Complaint Triage
 
-A tool that sorts bank complaints by topic, flags urgent ones and sends unclear ones to a person. The goal is for AI to suggest a category and a first reply, with a person always approving it before anything is sent.
+A tool that sorts bank complaints by topic, flags urgent ones and sends unclear ones to a person. The AI suggests a category, and a person checks it and approves a draft reply. Nothing is sent to customers automatically.
 
 **[View the results dashboard on Tableau Public](https://public.tableau.com/app/profile/tarun.diwakar/viz/AIComplaintTriage/Dashboard1)**
 
@@ -19,7 +19,7 @@ flowchart TD
     H --> I[Decision saved]
 ```
 
-## What works now
+## What it does
 - An n8n workflow: the complaint form sends each complaint to the trained model through FastAPI (`api.py`)
 - The category, confidence, urgent flag and status are saved
 - Anything below 0.6 confidence is marked for human review
@@ -43,7 +43,7 @@ The approval screen (`app.py`, built with Streamlit) is where a person makes the
 
 *A made-up complaint the AI is not sure about, waiting for a person to choose the category.*
 
-## Results so far
+## Results
 - Final test on 2,400 unseen US complaints, run once
 - Simple model (TF-IDF with logistic regression): macro F1 0.845, accuracy 84.5%
 - RoBERTa: macro F1 0.858, accuracy 85.9%
@@ -57,7 +57,7 @@ The approval screen (`app.py`, built with Streamlit) is where a person makes the
 
 *Final test results, from the [dashboard on Tableau Public](https://public.tableau.com/app/profile/tarun.diwakar/viz/AIComplaintTriage/Dashboard1).*
 
-## Still to build
+## Next step
 - A test on UK-style synthetic complaints
 
 ## Data
