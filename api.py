@@ -11,6 +11,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+from store import add_review
+
 LIMIT = 0.6
 URGENT_WORDS = ["fraud", "scam", "stole", "evict", "foreclos", "homeless"]
 DATA = Path.home() / "complaint-data"
@@ -65,10 +67,12 @@ def home():
 def triage(item: Complaint):
     text = re.sub(r"\s+", " ", item.complaint).strip()
     category, confidence = classify(text)
-    return {
+    result = {
         "complaint": text,
         "category": category,
         "confidence": round(confidence, 3),
         "urgent": any(word in text.lower() for word in URGENT_WORDS),
         "status": "Awaiting approval" if confidence >= LIMIT else "Needs human review",
     }
+    add_review(result)
+    return result
