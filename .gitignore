@@ -1,0 +1,47 @@
+# Data files
+data/
+*.csv
+*.tsv
+*.json
+*.jsonl
+*.parquet
+*.feather
+*.arrow
+*.xlsx
+*.xls
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.gz
+
+# Model files
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.h5
+*.pkl
+*.pickle
+*.joblib
+*.gguf
+
+# Environment files (secrets)
+.env
+.env.*
+*.env
+
+# macOS
+.DS_Store
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
