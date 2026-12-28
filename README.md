@@ -19,6 +19,14 @@ flowchart TD
     H --> I[Decision saved]
 ```
 
+![n8n form titled "Submit a complaint", with one complaint box, a note not to include personal details and a Submit button](images/form.png)
+
+*The complaint form, where each complaint starts.*
+
+![n8n workflow with three connected steps: On form submission, HTTP Request to the local API, and Insert row](images/workflow.png)
+
+*The n8n workflow takes each complaint from the form, sends it to the API and saves the result.*
+
 ## What it does
 - An n8n workflow: the complaint form sends each complaint to the trained model through FastAPI (`api.py`)
 - The category, confidence, urgent flag and status are saved
